@@ -50,5 +50,14 @@
 | `likedUser`    | string     | not null, foreign key                       |
 
 
+### userPictures
+
+| COLUMN    | DATA TYPE |           DETAILS           |
+|----------------|--------------|--------------------------------|
+| `id`             | integer      | not null, primary key          |
+| `userId`          | string       | not null, foreign key                       |
+| `pictureUrl`    | string     | not null                     |
+| `profilePrimary`    | Boolean, default: false     | not null                     |
+
 
 
