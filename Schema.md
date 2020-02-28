@@ -11,99 +11,44 @@
 | `password_digest` | string    | not null                      |
 | `dob`   | date    | not null                      |
 | `location`   | string    | not null                      |
-| `profile`   | string    | not null                      |
-| `session_token`   | string    | not null                      |
-| `session_token`   | string    | not null                      |
-| `session_token`   | string    | not null                      |
-| `session_token`   | string    | not null                      |
-| `created_at`      | datetime  | not null                      |
-| `updated_at`      | datetime  | not null                      |
+| `profilePic`   | string    | not null                      |
+| `headline`   | string    | not null                      |
+| `description`   | string    | not null                      |
+| `gender`   | string    | not null                      |
+| `targetGender`   | string    | not null                      |
+| `cuddleStyle`      | datetime  | not null                      |
+| `cuddlePosition`      | datetime  | not null                      |
 
-* Index on: `username`, unique: true
-* Index on: `email`, unique: true
-* Index on: `session_token`, unique: true
 
-### posts
+
+### messages
 
 | COLUMN    | DATA TYPE |           DETAILS           |
 |----------------|--------------|--------------------------------|
 | `id`             | integer      | not null, primary key          |
-| `title`          | string       | not null                       |
-| `image_url`      | string       | not null                       |
-| `category_id`    | integer      | not null, indexed, foreign key |                 
-| `author_id`      | integer      | not null, indexed, foreign key |                  
-| `camera_name`    | text         |                                |
-| `lens`           | text         |                                |
-| `f_stop`         | text         |                                |
-| `shutter_speed`  | text         |                                |
-| `ISO`            | integer      |                                |
-| `updated_at`     | datetime     | not null                       |
-| `created_at`     | datetime     | not null                       |
-
-Indexes: 
-* `category_id`: references  categories.id
-* `author_id`:   references  users table
+| `conversationID`          | string       | not null, foreign key                       |
+| `senderId`      | string       | not null                       |
+| `content`    | string      | not null|                 
+| `timeSent`      | integer      | not null |                  
 
 
-### comments
+### conversations
 
 | COLUMN    | DATA TYPE |           DETAILS           |
 |----------------|--------------|--------------------------------|
 | `id`             | integer      | not null, primary key          |
-| `photo_id`       | string       | not null, indexed, foreign key |
-| `author_id`      | integer      | not null, indexed, foreign key |
-| `body`           | textarea     | not null                       |
-| `updated_at`     | datetime     | not null                       |
-| `created_at`     | datetime     | not null                       |
-
-Indexes: 
-* `photo_id`:  references `photos.id` 
-* `author_id`: references users 
+| `participants`       | Array       | not null |
+| `created`      | Date      | not null |
 
 
-### galleries
+### likes
 
 | COLUMN    | DATA TYPE |           DETAILS           |
 |----------------|--------------|--------------------------------|
 | `id`             | integer      | not null, primary key          |
-| `title`          | string       | not null                       |
-| `description`    | textarea     | not null                       |
-| `creator_id`     | integer      | not null, indexed, foreign key |
-| `photo_id`       | integer      | not null, indexed, foreign key |
-| `created_at`     | datetime     | not null                       |
+| `username`          | string       | not null                       |
+| `likedUser`    | string     | not null, foreign key                       |
 
-Indexes:
-* `creator_id`: references `users`
-* `photo_id`: references `photos.id`
-
-### categories
-
-| COLUMN    | DATA TYPE |           DETAILS           |
-|----------------|--------------|--------------------------------|
-| `id`             | integer      | not null, primary key          |
-| `title`          | string       | not null                       |
-
-
-### taggings
-
-| COLUMN    | DATA TYPE |           DETAILS           |
-|----------------|--------------|--------------------------------|
-| `id`             | integer      | not null, primary key          |
-| `tag_id`         | integer      | not null, indexed, foreign key |                    
-| `photo_id`       | integer      | not null, indexed, foreign key |                    
-| `user_id`        | integer      | not null, indexed, foreign key |
-
-Indexes: 
-* `tag_id` references `tags.id`
-* `photo_id` references `photos.id`
-* `user_id` references `users.id`
-
-### tags
-
-| COLUMN    | DATA TYPE |           DETAILS           |
-|----------------|--------------|--------------------------------|
-| `id`             | integer      | not null, primary key          |
-| `name`           | string       | not null                       |
 
 
 
